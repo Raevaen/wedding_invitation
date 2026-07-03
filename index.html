@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Defines the character encoding as UTF-8 (supports most characters and symbols) -->
+    <meta charset="UTF-8">
+    <!-- Ensures the layout is responsive on mobile devices by setting the viewport width to the device width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Links the external CSS file that contains all the styles for this page -->
+    <link rel="stylesheet" href="style.css">
+    <!-- The text that will appear in the browser tab -->
+    <title>Invito by Ema&Ross</title>
+</head>
+<body>
+    <!-- Bee cursor -->
+<div class="bee-cursor" id="beeCursor">
+  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="20" cy="20" rx="13" ry="7" fill="rgba(180,220,255,0.75)" stroke="rgba(100,160,210,0.5)" stroke-width="1"/>
+    <ellipse cx="44" cy="20" rx="13" ry="7" fill="rgba(180,220,255,0.75)" stroke="rgba(100,160,210,0.5)" stroke-width="1"/>
+    <ellipse cx="32" cy="36" rx="10" ry="14" fill="#f5c030"/>
+    <rect x="22" y="31" width="20" height="4" rx="2" fill="#2a1a00" opacity="0.8"/>
+    <rect x="22" y="39" width="20" height="4" rx="2" fill="#2a1a00" opacity="0.8"/>
+    <circle cx="32" cy="23" r="7" fill="#f5c030"/>
+    <circle cx="29" cy="22" r="1.8" fill="#2a1a00"/>
+    <circle cx="35" cy="22" r="1.8" fill="#2a1a00"/>
+    <line x1="28" y1="17" x2="22" y2="11" stroke="#2a1a00" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="21" cy="10" r="2" fill="#f5c030" stroke="#2a1a00" stroke-width="1"/>
+    <line x1="36" y1="17" x2="42" y2="11" stroke="#2a1a00" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="43" cy="10" r="2" fill="#f5c030" stroke="#2a1a00" stroke-width="1"/>
+    <polygon points="32,49 28,55 36,55" fill="#d4900a"/>
+    <circle cx="30" cy="21.2" r="0.5" fill="white" opacity="0.7"/>
+    <circle cx="36" cy="21.2" r="0.5" fill="white" opacity="0.7"/>
+  </svg>
+</div>
+
+    <!-- Container used to limit the width of the envelope area -->
+    <div class="container">
+        <!-- Main wrapper for the envelope component -->
+        <div class="envelope-wrapper">
+            <!-- Internal wrapper that will contain the letter and the envelope flap -->
+            <div class="wrapper">
+                <!-- Represents the letter itself (the paper inside the envelope) -->
+                <div class="letter">
+                    <!-- Content area of the letter (text and title) -->
+                    <div class="content">
+                        <h1 class="letter-names">
+                            Rossella
+                            <em>&amp;</em>
+                            Emanuele
+                        </h1>
+                        <!-- Main paragraph of the letter; you can put any message here -->
+                        <p>
+                            Ecco il contenuto completo della lettera... 
+                            con gli stili e i tag che desideri.
+                        </p>
+
+                        <div class="mini-countdown">
+                            <div class="mini-unit">
+                            <span class="mini-num" id="cd-d">—</span>
+                            <span class="mini-label">Days</span>
+                            </div>
+                            <span class="mini-sep">·</span>
+                            <div class="mini-unit">
+                            <span class="mini-num" id="cd-h">—</span>
+                            <span class="mini-label">Hrs</span>
+                            </div>
+                            <span class="mini-sep">·</span>
+                            <div class="mini-unit">
+                            <span class="mini-num" id="cd-m">—</span>
+                            <span class="mini-label">Min</span>
+                            </div>
+                            <span class="mini-sep">·</span>
+                            <div class="mini-unit">
+                            <span class="mini-num" id="cd-s">—</span>
+                            <span class="mini-label">Sec</span>
+                            </div>
+                        </div>
+                        <button class="card-rsvp-btn" onclick="event.stopPropagation(); openRSVP()">
+                            RSVP &nbsp;🌸
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative "sticker" that visually seals the envelope and is clickable -->
+            <div class="sticker"></div>
+            <!-- Right triangular flap of the envelope body -->
+            <div class="right-flap"></div>
+            <!-- Left triangular flap of the envelope body -->
+            <div class="left-flap"></div>
+        </div>
+    </div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeRSVP()">✕</button>
+
+    <div id="rsvpInner">
+      <h2><em>Ci sarai?</em></h2>
+      <span class="sub">Gentilmente rispondi entro fine 2026</span>
+
+      <div class="field">
+        <label>Il tuo nome completo</label>
+        <input type="text" id="fname" placeholder="e.g. Isabella Russo">
+      </div>
+      <div class="field">
+        <label>Indirizzo email</label>
+        <input type="email" id="femail" placeholder="your@email.com">
+      </div>
+      <div class="field">
+        <label>Partecipazione</label>
+        <div class="radio-row">
+          <div class="radio-pill selected" id="pill-yes" onclick="selectAttend('yes')">
+            <input type="radio" name="attend" value="yes" checked> 🌸 Partecipa con gioia
+          </div>
+          <div class="radio-pill" id="pill-no" onclick="selectAttend('no')">
+            <input type="radio" name="attend" value="no"> 🥀 Declina con rammarico
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Numero di ospiti</label>
+        <select id="fguests">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Esigenze alimentari</label>
+        <input type="text" id="fdiet" placeholder="Vegetariano, allergie, ecc.">
+      </div>
+      <div class="field">
+        <label>Un messaggio per gli sposi</label>
+        <textarea id="fnote" placeholder="Condividi i tuoi più calorosi auguri…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitRSVP()">Invia con amore 🌿</button>
+    </div>
+
+    <div class="success-inner" id="successInner">
+      <span class="big">Grazie mille!</span>
+      <div class="flowers">🌸 🌿 🌼</div>
+      <p class="desc" id="successDesc">Non vediamo l'ora di festeggiare con te!</p>
+    </div>
+  </div>
+</div>
+
+    <!-- Links the JavaScript file that handles the envelope open/close interaction -->
+    <script src="script.js"></script>
+</body>
+</html>
