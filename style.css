@@ -132,6 +132,12 @@ h1 {
     overflow-Y: scroll;                    /* Enable vertical scrolling when content overflows */
 }
 
+.content h1 {   /* Use the same script font for headings */
+    font-size: 20px;                       /* Larger font size for headings */
+    text-align: center;                    /* Center the heading text */
+    margin-bottom: 10px;                   /* Space below the heading */
+}
+
 /* Circular "sticker" in the middle of the envelope that acts like a seal */
 .sticker {
     position: absolute;                    /* Absolutely positioned over the flap */
@@ -190,6 +196,15 @@ h1 {
 /* When the letter has class .open, bring it above other elements */
 .letter.open {
     z-index: 250;                        /* Very high z-index so the letter appears on top of everything */
+    height: 600px;                       
+    transform: translateY(145px);
+    transition: height 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.letter.open.show-letter {
+    height: 100%;                       
+    transform: translateY(-290px);
+    transition: height 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 /* When envelope-wrapper has .deactivate-wrapper, prevent interaction with the flap */
@@ -416,3 +431,12 @@ h1 {
 }
 .success-inner .desc { color: var(--sp-bark-light); font-size: 0.88rem; font-weight: 300; line-height: 1.7; }
 .success-inner .flowers { font-size: 1.8rem; margin: 1rem 0; letter-spacing: 8px; }
+
+
+/* ── CANVAS ── */
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}

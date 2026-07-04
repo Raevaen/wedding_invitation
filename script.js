@@ -117,3 +117,72 @@ tick(); setInterval(tick, 1000);
 //     ? `We can't wait to celebrate with you, ${firstName}! 🌿`
 //     : `We will miss you dearly, ${firstName}. Thank you for letting us know.`;
 // }
+
+
+
+// ── FLOATING PETALS (sugar paper palette) ──
+const canvas = document.getElementById('petals');
+const ctx = canvas.getContext('2d');
+
+const COLORS = [
+  '#99d2f0', '#7cb6db', '#3e9fe0',  // dusty blues
+  '#a8c0aa', '#8fa68a',               // sage / taupe
+  '#c4b870', '#d4c888',               // dusty gold
+  '#6a8fa8', '#9bbfd6','#7b9eb6'    // envelope blues
+];
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+let petals = [];
+function mkPetal() {
+  return {
+    x: Math.random() * canvas.width,
+    y: -20,
+    size: Math.random() * 6 + 3,
+    vy: Math.random() * 0.7 + 0.3,
+    vx: (Math.random() - 0.5) * 0.4,
+    rot: Math.random() * Math.PI * 2,
+    rotV: (Math.random() - 0.5) * 0.028,
+    sway: Math.random() * 0.5 + 0.2,
+    swayOff: Math.random() * Math.PI * 2,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    alpha: Math.random() * 0.45 + 0.2,
+    scaleY: Math.random() * 0.45 + 0.4
+  };
+}
+
+for (let i = 0; i < 45; i++) {
+  const p = mkPetal();
+  p.y = Math.random() * canvas.height;
+  petals.push(p);
+}
+
+let frame = 0;
+function animatePetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  frame++;
+  petals.forEach((p, i) => {
+    p.y += p.vy;
+    p.x += p.vx + Math.sin(frame * 0.007 * p.sway + p.swayOff) * 0.5;
+    p.rot += p.rotV;
+    if (p.y > canvas.height + 30) petals[i] = mkPetal();
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle = p.color;
+    ctx.save();
+    ctx.scale(1, p.scaleY);
+    ctx.beginPath();
+    ctx.moveTo(0, -p.size);
+    ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.4, p.size * 0.9, p.size * 0.4, 0, p.size);
+    ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.4, -p.size * 0.9, -p.size * 0.4, 0, -p.size);
+    ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  });
+  if (Math.random() < 0.035 && petals.length < 65) petals.push(mkPetal());
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
