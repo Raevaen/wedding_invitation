@@ -112,6 +112,9 @@ h1 {
     width: 100%;                         /* Full width of the wrapper */
     height: 100%;                        /* Full height (same as the envelope) */
     background-color: var(--main);       /* White background for the letter */
+    background-image: url('floweryweddingbg_ok.png'); /* Floral background image */
+    background-size: cover;              /* Scale image to cover the entire letter */
+    background-position: top;         /* Center the image */
     text-align: center;                  /* Center text horizontally (overridden in .content) */
     box-shadow: 0 0 5px var(--shadow);   /* Small shadow to separate it from the envelope */
     padding: 20px;                       /* Inner spacing around the content */
@@ -125,7 +128,7 @@ h1 {
     color: var(--text);                    /* Use main text color variable */
     text-align: left;                      /* Align text to the left for easier reading */
     font-size: 12px;                       /* Small base font size */
-    border: 3px dotted var(--text);        /* Dotted border to mimic a decorative frame */
+    /* border: 3px dotted var(--text);        /* Dotted border to mimic a decorative frame */
     padding: 10px;                         /* Inner spacing around the text */
     height: 100%;                          /* Occupy the full height of the letter */
     line-height: 14px;                     /* Line spacing for readability */
@@ -198,13 +201,13 @@ h1 {
     z-index: 250;                        /* Very high z-index so the letter appears on top of everything */
     height: 600px;                       
     transform: translateY(145px);
-    transition: height 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transition: height 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
 .letter.open.show-letter {
     height: 100%;                       
     transform: translateY(-290px);
-    transition: height 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transition: height 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
 /* When envelope-wrapper has .deactivate-wrapper, prevent interaction with the flap */
