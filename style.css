@@ -10,8 +10,8 @@
     --main: #fff;                        /* Main color (white) used for the letter background */
     --background: #ffebf2;               /* Page background color (soft pink) */
     --envelop-backgroung: #9bbfd6;       /* Background color for the envelope wrapper (light pink) */
-    --envelop-flap: #6a8fa8;             /* Color of the top flap of the envelope */
-    --envelop-body: #7b9eb6;             /* Color of the main body of the envelope */
+    --envelop-flap: #75beef;             /* Color of the top flap of the envelope */
+    --envelop-body: #5093c1 ;             /* Color of the main body of the envelope */
     --shadow: rgba(0, 0, 0, 0.2);        /* Shadow color used for box shadows */
     --text: #003049;                     /* Main text color for the letter */
     --sticker: #c4a85a;                  /* Color of the sticker that seals the envelope */
@@ -31,13 +31,28 @@ body {
     height: 100vh;                       /* Make the body take the full viewport height */
 }
 
-/* Main page title styling */
-h1 {
-    font-family: "Marck Script", serif;  /* Use a script-like font with serif as fallback */
-    text-align: center;                  /* Center the text horizontally */
-    font-size: 60px;                     /* Large font size for the title */
-    margin-bottom: 50px;                 /* Space between the title and the envelope */
-    color: #444;                         /* Dark gray text color */
+.content h1 {   /* Use the same script font for headings */
+    font-size: 40px;
+    line-height: 0.6;                       /* Larger font size for headings */
+    text-align: center;                    /* Center the heading text */
+    color: #031b00;                         /* Dark green text color */
+    padding: 20px 100px;
+}
+
+.custom-font {
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.italianno {
+  font-family: "Italianno", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.line {
+    padding: 10px 25px;              /* Center the text horizontally */
 }
 
 /* Container that limits the width of the envelope area */
@@ -124,21 +139,20 @@ h1 {
 
 /* Inner content of the letter */
 .content {
-    font-family: "Gill Sans", Calibri, sans-serif; /* Clean, readable font */
+    /*font-family: "Gill Sans", Calibri, serif; /* Clean, readable font */
     color: var(--text);                    /* Use main text color variable */
-    text-align: left;                      /* Align text to the left for easier reading */
-    font-size: 12px;                       /* Small base font size */
+    text-align: center;                      /* Align text to the center for easier reading */
+    font-size: 24px;                       /* Small base font size */
     /* border: 3px dotted var(--text);        /* Dotted border to mimic a decorative frame */
-    padding: 10px;                         /* Inner spacing around the text */
-    height: 100%;                          /* Occupy the full height of the letter */
+    margin: 70px 20px;                         /* Inner spacing around the text */
+    height: 80%;                          /* Occupy the full height of the letter */
     line-height: 14px;                     /* Line spacing for readability */
     overflow-Y: scroll;                    /* Enable vertical scrolling when content overflows */
 }
 
-.content h1 {   /* Use the same script font for headings */
-    font-size: 20px;                       /* Larger font size for headings */
-    text-align: center;                    /* Center the heading text */
-    margin-bottom: 10px;                   /* Space below the heading */
+.iban {
+    font-family: "Gill Sans", Calibri, serif;
+    font-size: 14px;
 }
 
 /* Circular "sticker" in the middle of the envelope that acts like a seal */
@@ -287,153 +301,6 @@ h1 {
   align-self: flex-start;
   margin-top: 2px;
 }
-
-
-/* ── RSVP MODAL ── */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(50,70,90,0.65);
-  backdrop-filter: blur(6px);
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.modal-overlay.show {
-  opacity: 1;
-  pointer-events: auto;
-}
-.modal {
-  background: linear-gradient(160deg, var(--sp-warm-white), var(--sp-cream));
-  border-radius: 12px;
-  padding: 2.5rem 2rem;
-  width: min(420px, 92vw);
-  box-shadow: 0 32px 80px rgba(50,70,90,0.28);
-  border: 1px solid rgba(123,158,182,0.3);
-  position: relative;
-  transform: translateY(20px) scale(0.97);
-  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
-  text-align: center;
-}
-.modal-overlay.show .modal { transform: translateY(0) scale(1); }
-
-.modal-close {
-  position: absolute;
-  top: 14px; right: 16px;
-  background: none;
-  border: none;
-  font-size: 1.2rem;
-  color: var(--sp-taupe);
-  cursor: none;
-  line-height: 1;
-  padding: 4px;
-}
-.modal h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.8rem;
-  font-weight: 400;
-  color: var(--sp-bark);
-  margin-bottom: 0.2rem;
-}
-.modal h2 em { font-style: italic; color: var(--sp-rose); }
-.modal .sub {
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--sp-sage-dark);
-  margin-bottom: 1.5rem;
-  display: block;
-}
-
-.field { margin-bottom: 1rem; text-align: left; }
-.field label {
-  display: block;
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--sp-sage-dark);
-  margin-bottom: 0.4rem;
-  font-weight: 400;
-}
-.field input, .field select, .field textarea {
-  width: 100%;
-  background: rgba(255,255,255,0.75);
-  border: 1px solid rgba(123,158,182,0.4);
-  border-radius: 6px;
-  padding: 0.55rem 0.8rem;
-  font-family: 'Lato', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 300;
-  color: var(--sp-bark);
-  outline: none;
-  transition: border-color 0.3s;
-  cursor: none;
-}
-.field input:focus, .field select:focus, .field textarea:focus {
-  border-color: var(--sp-blue);
-  background: rgba(255,255,255,0.95);
-}
-.field textarea { resize: none; height: 70px; }
-.field select option { background: #fff; }
-
-.radio-row { display: flex; gap: 1rem; margin-top: 0.3rem; }
-.radio-pill {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  background: rgba(255,255,255,0.7);
-  border: 1px solid rgba(123,158,182,0.4);
-  border-radius: 6px;
-  padding: 0.5rem;
-  cursor: none;
-  transition: all 0.2s;
-  font-size: 0.82rem;
-  font-weight: 300;
-  color: var(--sp-bark);
-}
-.radio-pill input { display: none; }
-.radio-pill.selected {
-  background: linear-gradient(135deg, rgba(123,158,182,0.22), rgba(126,158,130,0.18));
-  border-color: var(--sp-blue-dark);
-  color: var(--sp-bark);
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 0.8rem;
-  background: linear-gradient(135deg, var(--sp-blue), var(--sp-blue-dark));
-  color: white;
-  border: none;
-  border-radius: 50px;
-  font-family: 'Lato', sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  cursor: none;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 16px rgba(80,110,140,0.35);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(80,110,140,0.45); }
-
-.success-inner { display: none; padding: 1rem 0; }
-.success-inner.show { display: block; }
-.success-inner .big {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.2rem;
-  font-style: italic;
-  color: var(--sp-rose);
-  display: block;
-  margin-bottom: 0.5rem;
-}
-.success-inner .desc { color: var(--sp-bark-light); font-size: 0.88rem; font-weight: 300; line-height: 1.7; }
-.success-inner .flowers { font-size: 1.8rem; margin: 1rem 0; letter-spacing: 8px; }
 
 
 /* ── CANVAS ── */

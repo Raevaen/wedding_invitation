@@ -6,9 +6,12 @@
     <!-- Ensures the layout is responsive on mobile devices by setting the viewport width to the device width -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Links the external CSS file that contains all the styles for this page -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ephesis&family=Fleur+De+Leah&family=Italianno&display=swap" rel="stylesheet">  
     <link rel="stylesheet" href="style.css">
     <!-- The text that will appear in the browser tab -->
-    <title>Invito by Ema&Ross</title>
+    <title>Invito da Ema&Ross</title>
 </head>
 <body>
     <!-- Bee cursor -->
@@ -43,18 +46,37 @@
                 <!-- Represents the letter itself (the paper inside the envelope) -->
                 <div class="letter">
                     <!-- Content area of the letter (text and title) -->
-                    <div class="content">
-                        <span>🌼 🌿 🌼</span>
-                        <h1>
-                            By Rossella
-                            <em>&amp;</em>
+                    <div class="content italianno">
+                        <h1 class="line custom-font">
+                            Rossella
+                            <em style="font-size: 20px;">&amp;</em>
                             Emanuele
                         </h1>
-                        <p>
+                        <p class="line">
                             Abbiamo il piacere di invitarti al nostro matrimonio 
-                            e al primo giorno del "e vissero per sempre felici e contenti"!👩🏻‍❤️‍👨🏻
+                            e al primo giorno del "e vissero per sempre felici e contenti"!
                         </p>
-                        <div class="mini-countdown">
+                        <div class="ditalianno">
+                            <div class="line">
+                                <span>14 Giugno 2027</span>
+                            </div>
+                            <div class="line">
+                                <span>Cerimonia: </span> 
+                                <span>10:15, Basilica di Santa Croce</span> 
+                                <a href="https://maps.app.goo.gl/SwLFMPBv8JkYDtDV6" target="_blank">Lecce</a>
+                            </div>
+                            <div class="line">
+                                <span>Ricevimento: </span>
+                                <span>Sangiorgio Resort</span>
+                                <a href="https://maps.app.goo.gl/16znXpmo8TwNQ5Sg9" target="_blank">Noah</a>
+                            </div>
+                            <div class="line iban">
+                                <span>IBAN: </span>
+                                <span>IT36F0306234210000002584940</span>
+                                <a onclick="copyText()"><img src="copybtn.png" alt="copy" id="copyIban"></a>
+                            </div>
+                        </div>
+                        <div class="mini-countdown line">
                             <div class="mini-unit">
                             <span class="mini-num" id="cd-d">—</span>
                             <span class="mini-label">Days</span>
@@ -75,10 +97,6 @@
                             <span class="mini-label">Sec</span>
                             </div>
                         </div>
-                        <button class="card-rsvp-btn" onclick="event.stopPropagation(); openRSVP()">
-                            RSVP &nbsp;🌸
-                        </button>
-
                     </div>
                 </div>
             </div>
@@ -91,57 +109,6 @@
             <div class="left-flap"></div>
         </div>
     </div>
-
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeRSVP()">✕</button>
-
-    <div id="rsvpInner">
-      <h2><em>Ci sarai?</em></h2>
-      <span class="sub">Gentilmente rispondi entro fine 2026</span>
-
-      <div class="field">
-        <label>Il tuo nome completo</label>
-        <input type="text" id="fname" placeholder="e.g. Isabella Russo">
-      </div>
-      <div class="field">
-        <label>Indirizzo email</label>
-        <input type="email" id="femail" placeholder="your@email.com">
-      </div>
-      <div class="field">
-        <label>Partecipazione</label>
-        <div class="radio-row">
-          <div class="radio-pill selected" id="pill-yes" onclick="selectAttend('yes')">
-            <input type="radio" name="attend" value="yes" checked> 🌸 Partecipa con gioia
-          </div>
-          <div class="radio-pill" id="pill-no" onclick="selectAttend('no')">
-            <input type="radio" name="attend" value="no"> 🥀 Declina con rammarico
-          </div>
-        </div>
-      </div>
-      <div class="field">
-        <label>Numero di ospiti</label>
-        <select id="fguests">
-          <option>1</option><option>2</option><option>3</option><option>4</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Esigenze alimentari</label>
-        <input type="text" id="fdiet" placeholder="Vegetariano, allergie, ecc.">
-      </div>
-      <div class="field">
-        <label>Un messaggio per gli sposi</label>
-        <textarea id="fnote" placeholder="Condividi i tuoi più calorosi auguri…"></textarea>
-      </div>
-      <button class="submit-btn" onclick="submitRSVP()">Invia con amore 🌿</button>
-    </div>
-
-    <div class="success-inner" id="successInner">
-      <span class="big">Grazie mille!</span>
-      <div class="flowers">🌸 🌿 🌼</div>
-      <p class="desc" id="successDesc">Non vediamo l'ora di festeggiare con te!</p>
-    </div>
-  </div>
 </div>
 
     <!-- Links the JavaScript file that handles the envelope open/close interaction -->

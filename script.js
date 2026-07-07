@@ -39,28 +39,28 @@ document.addEventListener("click", (e) => {
         }
     }
     // Second condition: click inside the envelope wrapper, but not on the specific clickable parts above
-    else if (e.target.matches(".envelope-wrapper *")) {
-        // Remove the "open" class from the wrapper to close the envelope
-        wrapper.classList.remove("open");
+    // else if (e.target.matches(".envelope-wrapper *")) {
+    //     // Remove the "open" class from the wrapper to close the envelope
+    //     wrapper.classList.remove("open");
 
-        // Remove the class that deactivates the envelope (if present)
-        wrapper.classList.remove("deactivate-wrapper");
+    //     // Remove the class that deactivates the envelope (if present)
+    //     wrapper.classList.remove("deactivate-wrapper");
 
-        // If the letter is currently marked as open
-        if (letter.classList.contains("open")) {
-            // Add a class for closing animation
-            // NOTE: The CSS uses ".closing-letter", but here it is "closing-envelope"
-            letter.classList.add("show-letter");
+    //     // If the letter is currently marked as open
+    //     if (letter.classList.contains("open")) {
+    //         // Add a class for closing animation
+    //         // NOTE: The CSS uses ".closing-letter", but here it is "closing-envelope"
+    //         letter.classList.add("show-letter");
 
-            // After 0.5 seconds, remove closing classes and reset state
-            setTimeout(() => {
-                // Remove the closing animation class (different name in CSS: "closing-letter")
-                letter.classList.remove("show-letter");
-                // Remove the "open" state from the letter
-                letter.classList.remove("open");
-            }, 500); // Wait for the closing animation to complete
-        }
-    }
+    //         // After 0.5 seconds, remove closing classes and reset state
+    //         setTimeout(() => {
+    //             // Remove the closing animation class (different name in CSS: "closing-letter")
+    //             letter.classList.remove("show-letter");
+    //             // Remove the "open" state from the letter
+    //             letter.classList.remove("open");
+    //         }, 500); // Wait for the closing animation to complete
+    //     }
+    // }
 });
 
 // ── BEE CURSOR ──
@@ -80,7 +80,7 @@ document.addEventListener('mousemove', e => {
 });
 
 // ── COUNTDOWN ──
-const wedding = new Date('2027-06-14T10:00:00');
+const wedding = new Date('2027-06-14T10:15:00');
 function tick() {
   const now = new Date();
   const diff = Math.max(0, wedding - now);
@@ -94,31 +94,6 @@ function tick() {
   document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
 }
 tick(); setInterval(tick, 1000);
-
-// // ── RSVP MODAL ──
-// function openRSVP() { document.getElementById('modalOverlay').classList.add('show'); }
-// function closeRSVP() { document.getElementById('modalOverlay').classList.remove('show'); }
-// function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeRSVP(); }
-// let attending = 'yes';
-// function selectAttend(v) {
-//   attending = v;
-//   document.getElementById('pill-yes').classList.toggle('selected', v === 'yes');
-//   document.getElementById('pill-no').classList.toggle('selected',  v === 'no');
-// }
-// function submitRSVP() {
-//   const name  = document.getElementById('fname').value.trim();
-//   const email = document.getElementById('femail').value.trim();
-//   if (!name || !email) { alert('Please fill in your name and email 🌸'); return; }
-//   document.getElementById('rsvpInner').style.display = 'none';
-//   const s = document.getElementById('successInner');
-//   s.classList.add('show');
-//   const firstName = name.split(' ')[0];
-//   document.getElementById('successDesc').textContent = attending === 'yes'
-//     ? `We can't wait to celebrate with you, ${firstName}! 🌿`
-//     : `We will miss you dearly, ${firstName}. Thank you for letting us know.`;
-// }
-
-
 
 // ── FLOATING PETALS (sugar paper palette) ──
 const canvas = document.getElementById('petals');
@@ -186,3 +161,12 @@ function animatePetals() {
   requestAnimationFrame(animatePetals);
 }
 animatePetals();
+
+
+//copy IBN
+function copyText() {
+            /* Copy text into clipboard */
+            navigator.clipboard.writeText
+                ("IT36F0306234210000002584940");
+                console.log("IBAN copied to clipboard");
+        }
