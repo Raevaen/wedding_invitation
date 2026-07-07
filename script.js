@@ -1,5 +1,6 @@
 const wrapper = document.querySelector(".envelope-wrapper");
 const letter = document.querySelector(".letter");
+const content = document.querySelector(".content");
 document.addEventListener("click", (e) => {
     // First condition: check if the user clicked on one of the envelope parts
     if (
@@ -18,6 +19,7 @@ document.addEventListener("click", (e) => {
                 letter.classList.add("show-letter");
                 // After 0.5 seconds for animation play, switch from "show-letter" to "open"
                 setTimeout(() => {
+                    content.classList.add("show-content");
                     letter.classList.remove("show-letter");
                     letter.classList.add("open");
                 }, 500); 
@@ -25,28 +27,30 @@ document.addEventListener("click", (e) => {
         }
     }
     // Second condition: click inside the envelope wrapper, but not on the specific clickable parts above
-    // else if (e.target.matches(".envelope-wrapper *")) {
-    //     // Remove the "open" class from the wrapper to close the envelope
-    //     wrapper.classList.remove("open");
+    else if (e.target.matches(".envelope-wrapper *")) {
+        // Remove the "open" class from the wrapper to close the envelope
+        wrapper.classList.remove("open");
 
-    //     // Remove the class that deactivates the envelope (if present)
-    //     wrapper.classList.remove("deactivate-wrapper");
+        // Remove the class that deactivates the envelope (if present)
+        wrapper.classList.remove("deactivate-wrapper");
 
-    //     // If the letter is currently marked as open
-    //     if (letter.classList.contains("open")) {
-    //         // Add a class for closing animation
-    //         // NOTE: The CSS uses ".closing-letter", but here it is "closing-envelope"
-    //         letter.classList.add("show-letter");
+        // If the letter is currently marked as open
+        if (letter.classList.contains("open")) {
+            // Add a class for closing animation
+            // NOTE: The CSS uses ".closing-letter", but here it is "closing-envelope"
+            letter.classList.add("show-letter");
 
-    //         // After 0.5 seconds, remove closing classes and reset state
-    //         setTimeout(() => {
-    //             // Remove the closing animation class (different name in CSS: "closing-letter")
-    //             letter.classList.remove("show-letter");
-    //             // Remove the "open" state from the letter
-    //             letter.classList.remove("open");
-    //         }, 500); // Wait for the closing animation to complete
-    //     }
-    // }
+            // After 0.5 seconds, remove closing classes and reset state
+            setTimeout(() => {
+                // Remove the closing animation class (different name in CSS: "closing-letter")
+                letter.classList.remove("show-letter");
+                content.classList.remove("show-content");
+
+                // Remove the "open" state from the letter
+                letter.classList.remove("open");
+            }, 500); // Wait for the closing animation to complete
+        }
+    }
 });
 
 // ── BEE CURSOR ──

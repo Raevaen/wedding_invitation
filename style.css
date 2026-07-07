@@ -141,10 +141,15 @@ body {
     color: var(--text);
     text-align: center; 
     font-size: 24px; 
-    margin: 70px 20px; 
-    height: 80%;
+    margin: 70px 0px; 
+    height: 100px;
     line-height: 14px; 
-    overflow-Y: scroll; 
+    overflow-y: scroll;
+}
+
+.content.show-content {
+    height: 600px;
+    transition: height 0.3s ease-in-out 0.2s; 
 }
 
 .iban {
@@ -152,7 +157,7 @@ body {
     font-size: 12px;
 }
 
-/* Circular "sticker" in the middle of the envelope that acts like a seal */
+/* Heart-shaped "sticker" in the middle of the envelope that acts like a seal */
 .sticker {
     position: absolute;                    /* Absolutely positioned over the flap */
     top: 50%;                              /* Vertically centered relative to envelope wrapper */
@@ -227,6 +232,10 @@ body {
 
 /* ===== Mobile view adjustments (screens up to 400px wide) ===== */
 @media screen and (max-width:400px) {
+
+    .content h1 {
+        padding: 20px 0px;
+    }
     .container {
         width: 300px;
     }
