@@ -1,41 +1,27 @@
-// Select the main envelope wrapper element from the DOM
 const wrapper = document.querySelector(".envelope-wrapper");
-
-// Select the letter element (the paper inside the envelope)
 const letter = document.querySelector(".letter");
-
-// Listen for any click event on the entire document
 document.addEventListener("click", (e) => {
     // First condition: check if the user clicked on one of the envelope parts
     if (
-        e.target.matches(".envelope") ||     // Clicked on an element with class "envelope" (currently not in HTML)
-        e.target.matches(".right-flap") ||   // Clicked on the right flap of the envelope
-        e.target.matches(".left-flap") ||    // Clicked on the left flap of the envelope
-        e.target.matches(".sticker")         // Clicked on the sticker in the middle
+        e.target.matches(".envelope") ||
+        e.target.matches(".right-flap") ||
+        e.target.matches(".left-flap") ||
+        e.target.matches(".sticker")
     ) {
-        // Toggle the "open" class on the envelope wrapper
         // This triggers CSS animations for the flap and sticker
         wrapper.classList.toggle("open");
-
-        // Add a class to deactivate some interactions (class name used here is "deactivate-envelope")
-        // NOTE: In CSS, there is a class named "deactivate-wrapper", so this may be a mismatch.
         wrapper.classList.add("deactivate-wrapper");
 
-        // If the letter is not already in the "open" state
         if (!letter.classList.contains("open")) {
-            // Wait 1 second before starting to move the letter
+            // Wait 1 second sync with opening animation
             setTimeout(() => {
-                // Add "show-letter" class to animate the letter coming out
                 letter.classList.add("show-letter");
-
-                // After 0.5 seconds, switch from "show-letter" to "open"
+                // After 0.5 seconds for animation play, switch from "show-letter" to "open"
                 setTimeout(() => {
-                    // Remove the temporary class used for the initial animation
                     letter.classList.remove("show-letter");
-                    // Mark the letter as "open" (used in CSS for z-index and/or future logic)
                     letter.classList.add("open");
-                }, 500); // 500ms delay to let the animation play
-            }, 1000); // 1000ms delay to sync with flap opening
+                }, 500); 
+            }, 1000);
         }
     }
     // Second condition: click inside the envelope wrapper, but not on the specific clickable parts above
@@ -182,9 +168,8 @@ function animatePetals() {
 animatePetals();
 
 
-//copy IBN
+//copy IBAN
 function copyText() {
-            /* Copy text into clipboard */
             navigator.clipboard.writeText
                 ("IT36F0306234210000002584940");
                 console.log("IBAN copied to clipboard");
