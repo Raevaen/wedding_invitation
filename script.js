@@ -65,19 +65,38 @@ document.addEventListener("click", (e) => {
 
 // ── BEE CURSOR ──
 const bee = document.getElementById('beeCursor');
+const beePointer = document.getElementById('beePointer');
 let bx = window.innerWidth/2, by = window.innerHeight/2;
+
 document.addEventListener('mousemove', e => {
   bx = e.clientX; by = e.clientY;
   bee.style.left = bx + 'px';
-  bee.style.top  = by + 'px';
+  bee.style.top = by + 'px';
+  beePointer.style.left = bx + 'px';
+  beePointer.style.top = by + 'px';
 });
-// Mirror bee when moving left
 let lastX = bx;
 document.addEventListener('mousemove', e => {
   const dir = e.clientX - lastX;
-  bee.style.transform = `translate(-50%,-50%) scaleX(${dir < -0.5 ? -1 : 1})`;
+  const transform = `translate(-50%,-50%) scaleX(${dir < -0.5 ? -1 : 1})`;
+  bee.style.transform = transform;
+  beePointer.style.transform = transform;
   lastX = e.clientX;
 });
+// Toggle between bee and beePointer on link/image hover
+document.addEventListener('mouseover', (e) => {
+  if (e.target.tagName === 'A' || (e.target.tagName === 'IMG' && e.target.closest('.content div'))) {
+    bee.style.opacity = '0';
+    beePointer.style.opacity = '1';
+  }
+}, true);
+document.addEventListener('mouseout', (e) => {
+  if (e.target.tagName === 'A' || (e.target.tagName === 'IMG' && e.target.closest('.content div'))) {
+    bee.style.opacity = '1';
+    beePointer.style.opacity = '0';
+  }
+}, true);
+
 
 // ── COUNTDOWN ──
 const wedding = new Date('2027-06-14T10:15:00');

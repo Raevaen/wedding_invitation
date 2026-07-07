@@ -1,41 +1,35 @@
-/* Reset styles for all elements */
 * {
-    margin: 0;                 /* Remove default outer spacing for all elements */
-    padding: 0;                /* Remove default inner spacing for all elements */
-    box-sizing: border-box;    /* Include padding and border in the element’s total width and height */
-}
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none !important;
+    }
 
-/* Global CSS variables (custom properties) for colors and theme */
 :root {
-    --main: #fff;                        /* Main color (white) used for the letter background */
-    --background: #ffebf2;               /* Page background color (soft pink) */
-    --envelop-backgroung: #9bbfd6;       /* Background color for the envelope wrapper (light pink) */
-    --envelop-flap: #75beef;             /* Color of the top flap of the envelope */
-    --envelop-body: #5093c1 ;             /* Color of the main body of the envelope */
-    --shadow: rgba(0, 0, 0, 0.2);        /* Shadow color used for box shadows */
-    --text: #003049;                     /* Main text color for the letter */
-    --sticker: #c4a85a;                  /* Color of the sticker that seals the envelope */
+    --main: #fff;
+    --background: #ffebf2;
+    --envelop-backgroung: #9bbfd6;
+    --envelop-flap: #75beef;
+    --envelop-body: #5093c1 ;
+    --shadow: rgba(0, 0, 0, 0.2)
+    --text: #003049;
+    --sticker: #c4a85a;
 }
 
-html, body {
-    cursor: none;                      /* Hide the default cursor for a custom cursor effect */
-}
-
-/* Styles for the <body> element */
 body {
-    background: var(--background);       /* Set the background color using the defined variable */
-    display: flex;                       /* Use flexbox for layout */
-    align-items: center;                 /* Vertically center children within the body */
-    justify-content: center;             /* Horizontally center children within the body */
-    flex-direction: column;              /* Stack children vertically (column direction) */
-    height: 100vh;                       /* Make the body take the full viewport height */
+    background: var(--background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
 }
 
-.content h1 {   /* Use the same script font for headings */
+.content h1 {
     font-size: 40px;
-    line-height: 0.6;                       /* Larger font size for headings */
-    text-align: center;                    /* Center the heading text */
-    color: #031b00;                         /* Dark green text color */
+    line-height: 0.6;
+    text-align: center;
+    color: #031b00;
     padding: 20px 100px;
 }
 
@@ -52,28 +46,32 @@ body {
 }
 
 .line {
-    padding: 10px 25px;              /* Center the text horizontally */
+    padding: 10px 25px;
+    line-height: 0.7;
 }
-
+#copyIban {
+    height: 10px;
+}
 /* Container that limits the width of the envelope area */
 .container {
     width: 400px;  
-    cursor: none;                      /* Fixed width for desktop view */
+}
+.details {
+    padding-top: 20px;
 }
 
-/* Main envelope wrapper that holds the envelope and applies background and shadow */
 .envelope-wrapper {
-    position: relative;                  /* Position relative so children with absolute can be placed inside */
-    background-color: var(--envelop-backgroung); /* Use envelope background color */
-    box-shadow: 0 0 40px var(--shadow);  /* Apply a soft outer shadow around the envelope */
-    border-radius: 15px;                 /* Rounded corners for the envelope wrapper */
+    position: relative; 
+    background-color: var(--envelop-backgroung);
+    box-shadow: 0 0 40px var(--shadow);
+    border-radius: 15px; 
 }
 
 /* Wrapper inside the envelope used to position the letter and flap shape */
 .wrapper {
-    position: relative;                  /* Position relative to control pseudo-element and letter */
-    width: 400px;                        /* Same width as container */
-    height: 300px;                       /* Fixed height for the envelope area */
+    position: relative;
+    width: 400px;
+    height: 300px;
 }
 
 /* Pseudo-element that creates the top triangular flap with borders */
@@ -151,8 +149,8 @@ body {
 }
 
 .iban {
-    font-family: "Gill Sans", Calibri, serif;
-    font-size: 14px;
+    font-family: "Gill Sans", Calibri, sans-serif;
+    font-size: 12px;
 }
 
 /* Circular "sticker" in the middle of the envelope that acts like a seal */
@@ -166,7 +164,6 @@ body {
     transform: translate(-50%,0) rotate(45deg); /* Center and rotate 45 degrees (diamond shape) */
     transition: transform 0.5s ease-in-out 1s;  /* Smooth rotation animation with delay */
     z-index: 200;                          /* Place sticker above almost everything */
-    /* cursor: pointer;                       Pointer cursor to indicate interactivity */
 }
 
 /* Pseudo-elements used to make the heart-like shape out of circles */
@@ -194,25 +191,25 @@ body {
 
 /* When the envelope wrapper has the .open class, rotate the top flap backwards */
 .open .wrapper::before {
-    transform: rotateX(180deg);            /* Flip the flap around the X axis */
-    z-index: 0;                            /* Send it behind the letter when opened */
+    transform: rotateX(180deg);
+    z-index: 0; 
 }
 
 /* Rotate the sticker when the envelope wrapper is open */
 .open .sticker {
-    transform: rotate(90deg);              /* Rotate the sticker for a visual open effect */
-    transition-delay: 0.4s;                /* Delay to sync with the flap animation */
+    transform: rotate(90deg);
+    transition-delay: 0.4s; 
 }
 
 /* When .show-letter is added, move the letter upwards */
 .letter.show-letter {
-    transform: translateY(-290px);         /* Move the letter almost completely out of the envelope */
-    transition: transform .5s ease-in-out; /* Smooth upward movement */
+    transform: translateY(-290px);
+    transition: transform .5s ease-in-out;
 }
 
 /* When the letter has class .open, bring it above other elements */
 .letter.open {
-    z-index: 250;                        /* Very high z-index so the letter appears on top of everything */
+    z-index: 250;
     height: 600px;                       
     transform: translateY(145px);
     transition: height 0.5s ease-in-out, transform 0.5s ease-in-out;
@@ -226,29 +223,29 @@ body {
 
 /* When envelope-wrapper has .deactivate-wrapper, prevent interaction with the flap */
 .envelope-wrapper.deactivate-wrapper .wrapper::before {
-    pointer-events: none;                  /* Disable clicking/interacting with the flap */
+    pointer-events: none;
 }
 
 /* ===== Mobile view adjustments (screens up to 400px wide) ===== */
 @media screen and (max-width:400px) {
     .container {
-        width: 300px;                      /* Reduce container width on small screens */
+        width: 300px;
     }
 
     .wrapper {
-        width: 300px;                      /* Reduce envelope width accordingly */
-        height: 250px;                     /* Slightly smaller height for mobile */
+        width: 300px;
+        height: 250px;
     }
 
     .wrapper::before {
-        border-top:150px solid var(--envelop-flap); /* Adjust flap height */
-        border-right: 150px solid transparent;      /* Adjust right side for proper triangle */
-        border-left: 150px solid transparent;       /* Adjust left side for proper triangle */
+        border-top:150px solid var(--envelop-flap);
+        border-right: 150px solid transparent; 
+        border-left: 150px solid transparent; 
     }
 }
 
 /* ── BEE CURSOR ── */
-.bee-cursor {
+.bee-cursor, .bee-pointer {
   position: fixed;
   pointer-events: none;
   z-index: 99999;
@@ -257,18 +254,20 @@ body {
   height: 36px;
   transition: transform 0.08s ease;
 }
-.bee-cursor svg {
+.bee-cursor svg, .bee-pointer svg {
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
   animation: beeBob 1.2s ease-in-out infinite;
 }
+.bee-pointer {
+  opacity: 0;
+}
+
 @keyframes beeBob {
   0%, 100% { transform: rotate(-8deg) translateY(0px); }
   50%       { transform: rotate(8deg) translateY(-3px); }
 }
-
-
 
 /* countdown in letter */
 .mini-countdown {
@@ -280,7 +279,6 @@ body {
 }
 .mini-unit { text-align: center; }
 .mini-num {
-  font-family: 'Playfair Display', serif;
   font-size: min(1.4rem, 5vw);
   color: var(--bark);
   display: block;
@@ -295,7 +293,6 @@ body {
   display: block;
 }
 .mini-sep {
-  font-family: 'Playfair Display', serif;
   font-size: 1.2rem;
   color: rgba(168,197,160,0.7);
   align-self: flex-start;
